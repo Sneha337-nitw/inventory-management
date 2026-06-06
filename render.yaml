@@ -1,0 +1,21 @@
+databases:
+  - name: inventory-db
+    plan: free
+    databaseName: inventory
+    user: admin
+
+services:
+  - type: web
+    name: inventory-backend
+    plan: free
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inventory-db
+          property: connectionString
+      - key: PORT
+        value: "10000"
